@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Más Voltaje | Taller de Electrónica Automotriz</title>
+  <link rel="icon" href="img/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header>
+    <a class="marca" href="index.html">
+      <img src="img/logo.jpg" alt="Más Voltaje | Electrónica Automotriz" onerror="this.style.display='none'">
+    </a>
+    <nav>
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="mi-garaje.html">Mi Garaje</a>
+      <a href="cita.html">Mi Cita</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-logo">
+        <img src="img/logo.jpg" alt="Más Voltaje | Electrónica Automotriz" onerror="this.replaceWith(document.createTextNode('⚡ MÁS VOLTAJE ⚡'))">
+      </h1>
+      <p>Taller de Electrónica Automotriz en Nuevo Vedado, La Habana.</p>
+      <p>¿Quieres que tu carro suene duro, se vea espectacular y quede totalmente protegido? ¡En Más Voltaje lo hacemos realidad!</p>
+      <div class="acciones">
+        <a class="btn btn-primario" href="servicios.html">Ver servicios</a>
+        <a class="btn btn-secundario" href="https://wa.me/5352898406" target="_blank" rel="noopener noreferrer">Agendar por WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="flyer-resumen" aria-label="Resumen de servicios">
+      <img src="img/flyer-servicios.jpg" alt="Servicios de Más Voltaje en Nuevo Vedado, La Habana" onerror="this.style.display='none'">
+      <div class="flyer-texto">
+        <h2>Todo tu vehículo en un solo lugar</h2>
+        <p>Revisión y montaje de audio, iluminación LED, seguridad, llaves con chip, GPS y cambio de pilas para controles.</p>
+        <a class="btn btn-primario" href="cita.html">Solicitar cita</a>
+      </div>
+    </section>
+
+    <h2 class="seccion-titulo">Servicios destacados</h2>
+    <div class="grid" id="destacados"></div>
+
+    <h2 class="seccion-titulo">Casos recientes del taller</h2>
+    <section class="casos-grid" aria-label="Trabajos recientes">
+      <article class="caso-card">
+        <img src="img/caso-picanto.jpg" alt="Sistema de audio Pioneer en Kia Picanto 2025" onerror="this.style.display='none'">
+        <span class="caso-tag">Audio</span>
+        <h3>Kia Picanto 2025</h3>
+        <p>De sonido de fábrica a un sistema Pioneer completo con cableado organizado y amplificación.</p>
+        <a class="caso-link" href="cita.html">Cotizar audio →</a>
+      </article>
+      <article class="caso-card">
+        <img src="img/caso-elantra.jpg" alt="Generación de llave y luces LED en Hyundai Elantra 2023" onerror="this.style.display='none'">
+        <span class="caso-tag">Llaves + LED</span>
+        <h3>Hyundai Elantra 2023</h3>
+        <p>Generación de llave con equipos especializados y cambio de halógenas por luces LED de alta intensidad.</p>
+        <a class="caso-link" href="cita.html">Consultar llave o LED →</a>
+      </article>
+      <article class="caso-card">
+        <img src="img/caso-hyundai.jpg" alt="Alarma, cierre centralizado y cámara de retroceso en Hyundai" onerror="this.style.display='none'">
+        <span class="caso-tag">Seguridad</span>
+        <h3>Hyundai — Pack completo</h3>
+        <p>Instalación limpia de alarma, cierre centralizado y cámara de retroceso en un mismo turno.</p>
+        <a class="caso-link" href="cita.html">Agendar pack →</a>
+      </article>
+      <article class="caso-card">
+        <img src="img/caso-gps-moto.jpg" alt="Instalación de GPS en moto automática" onerror="this.style.display='none'">
+        <span class="caso-tag">GPS</span>
+        <h3>Moto automática</h3>
+        <p>Montaje discreto de GPS para rastreo y protección sin afectar el sistema eléctrico.</p>
+        <a class="caso-link" href="cita.html">Solicitar GPS →</a>
+      </article>
+    </section>
+
+    <div class="redes-cta">
+      <p>Mira más trabajos y resultados reales en nuestras redes:</p>
+      <div class="acciones">
+        <a class="btn btn-secundario" href="https://www.facebook.com/masvoltaje" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="btn btn-secundario" href="https://www.instagram.com/masvoltaje_official/" target="_blank" rel="noopener noreferrer">Instagram @MASVOLTAJE_OFFICIAL</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contacto"></footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/inicio.js"></script>
+  <script src="js/efectos.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Cita | Más Voltaje</title>
+  <link rel="icon" href="img/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header>
+    <a class="marca" href="index.html">
+      <img src="img/logo.jpg" alt="Más Voltaje | Electrónica Automotriz" onerror="this.style.display='none'">
+    </a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="mi-garaje.html">Mi Garaje</a>
+      <a href="cita.html" class="activo">Mi Cita</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Agendar tu cita</h1>
+      <p>Envía los datos de tu vehículo y el servicio por WhatsApp para coordinar turno en Nuevo Vedado, La Habana.</p>
+    </section>
+
+    <form id="form-cita" class="form-cita">
+      <label for="nombre-cliente">Tu nombre</label>
+      <input type="text" id="nombre-cliente" name="nombre" placeholder="Ej. Carlos" required>
+
+      <label for="vehiculo-cliente">Vehículo o moto (marca, modelo y año)</label>
+      <input type="text" id="vehiculo-cliente" name="vehiculo" placeholder="Ej. Hyundai Elantra 2023 o moto automática" required>
+
+      <label for="servicio-select">Servicio principal</label>
+      <select id="servicio-select" name="servicio"></select>
+
+      <div id="garaje-cita-box" class="garaje-cita-box" hidden>
+        <label class="check-garaje">
+          <input type="checkbox" id="incluir-garaje" checked>
+          <span>Incluir también los servicios guardados en Mi Garaje (<strong id="garaje-conteo">0</strong>)</span>
+        </label>
+        <ul id="garaje-lista-cita"></ul>
+      </div>
+
+      <label for="notas-cliente">Detalles adicionales (opcional)</label>
+      <textarea id="notas-cliente" name="notas" rows="3" placeholder="Ej. Necesito llave con chip, pila CR2032 o revisar cableado de audio."></textarea>
+
+      <div class="acciones">
+        <button type="submit" class="btn btn-primario">Enviar solicitud por WhatsApp</button>
+        <a class="btn btn-secundario" href="mi-garaje.html">Ver Mi Garaje</a>
+      </div>
+    </form>
+  </main>
+
+  <footer id="contacto"></footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/cita.js"></script>
+  <script src="js/efectos.js"></script>
+</body>
+</html>

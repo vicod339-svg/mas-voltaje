@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Garaje | Más Voltaje</title>
+  <link rel="icon" href="img/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header>
+    <a class="marca" href="index.html">
+      <img src="img/logo.jpg" alt="Más Voltaje | Electrónica Automotriz" onerror="this.style.display='none'">
+    </a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="mi-garaje.html" class="activo">Mi Garaje</a>
+      <a href="cita.html">Mi Cita</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="seccion-titulo">Mi Garaje</h2>
+    <p style="color:var(--texto-suave);font-size:0.9rem;margin-bottom:1rem;">
+      Aquí se guardan los servicios que marques como favoritos.
+    </p>
+    <div class="acciones" style="margin-bottom:1rem;">
+      <a class="btn btn-primario" href="cita.html">Agendar cita con estos servicios</a>
+      <a class="btn btn-secundario" href="servicios.html">Seguir viendo servicios</a>
+    </div>
+    <div class="grid" id="lista-garaje" aria-live="polite"></div>
+  </main>
+
+  <footer id="contacto"></footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/garaje.js"></script>
+  <script src="js/efectos.js"></script>
+</body>
+</html>
