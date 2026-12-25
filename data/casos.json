@@ -1,0 +1,13 @@
+[
+  {
+    "id": "kia-cerato-llave-chip",
+    "titulo": "Duplicado de llave con chip en Kia Cerato",
+    "categoria": "Seguridad",
+    "vehiculo": "Kia Cerato",
+    "imagen": "img/casos/kia-cerato-llave.jpg",
+    "resumen": "Generación y programación de llave con mando en taller.",
+    "resultado": "Encendido verificado y control funcionando al 100%.",
+    "fecha": "2026-12-20",
+    "destacado": true
+  }
+]
