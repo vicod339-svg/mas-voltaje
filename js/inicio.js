@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   cont.innerHTML = servicios.slice(0, 6).map(s => `
     <article class="card">
       <img src="${s.imagen}" alt="${s.nombre}">
-      <div class="card-body">
+      <div class="card-bdy">
         <span class="categoria">${s.categoria}</span>
         <h3>${s.nombre}</h3>
         <p>${s.descripcion}</p>
