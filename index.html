@@ -75,9 +75,14 @@
           .replaceAll('"', "&quot;")
           .replaceAll("'", "&#39;");
 
+      const refrescarAnimaciones = () => {
+        if (typeof animarElementos === "function") animarElementos();
+      };
+
       const renderCasos = (casos) => {
         if (!Array.isArray(casos) || !casos.length) {
           contenedor.innerHTML = `<p>No hay casos recientes publicados todavía.</p>`;
+          refrescarAnimaciones();
           return;
         }
 
@@ -100,6 +105,8 @@
             </article>
           `;
         }).join("");
+
+        refrescarAnimaciones();
       };
 
       fetch(`data/casos.json?v=${Date.now()}`, { cache: "no-store" })
@@ -110,6 +117,7 @@
         .then(renderCasos)
         .catch(() => {
           contenedor.innerHTML = `<p>No se pudieron cargar los casos recientes.</p>`;
+          refrescarAnimaciones();
         });
     })();
   </script>
