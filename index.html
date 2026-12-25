@@ -47,36 +47,7 @@
     <div class="grid" id="destacados"></div>
 
     <h2 class="seccion-titulo">Casos recientes del taller</h2>
-    <section class="casos-grid" aria-label="Trabajos recientes">
-      <article class="caso-card">
-        <img src="img/caso-picanto.jpg" alt="Sistema de audio Pioneer en Kia Picanto 2025" onerror="this.style.display='none'">
-        <span class="caso-tag">Audio</span>
-        <h3>Kia Picanto 2025</h3>
-        <p>De sonido de fábrica a un sistema Pioneer completo con cableado organizado y amplificación.</p>
-        <a class="caso-link" href="cita.html">Cotizar audio →</a>
-      </article>
-      <article class="caso-card">
-        <img src="img/caso-elantra.jpg" alt="Generación de llave y luces LED en Hyundai Elantra 2023" onerror="this.style.display='none'">
-        <span class="caso-tag">Llaves + LED</span>
-        <h3>Hyundai Elantra 2023</h3>
-        <p>Generación de llave con equipos especializados y cambio de halógenas por luces LED de alta intensidad.</p>
-        <a class="caso-link" href="cita.html">Consultar llave o LED →</a>
-      </article>
-      <article class="caso-card">
-        <img src="img/caso-hyundai.jpg" alt="Alarma, cierre centralizado y cámara de retroceso en Hyundai" onerror="this.style.display='none'">
-        <span class="caso-tag">Seguridad</span>
-        <h3>Hyundai — Pack completo</h3>
-        <p>Instalación limpia de alarma, cierre centralizado y cámara de retroceso en un mismo turno.</p>
-        <a class="caso-link" href="cita.html">Agendar pack →</a>
-      </article>
-      <article class="caso-card">
-        <img src="img/caso-gps-moto.jpg" alt="Instalación de GPS en moto automática" onerror="this.style.display='none'">
-        <span class="caso-tag">GPS</span>
-        <h3>Moto automática</h3>
-        <p>Montaje discreto de GPS para rastreo y protección sin afectar el sistema eléctrico.</p>
-        <a class="caso-link" href="cita.html">Solicitar GPS →</a>
-      </article>
-    </section>
+    <section class="casos-grid" id="casos-recientes" aria-label="Trabajos recientes"></section>
 
     <div class="redes-cta">
       <p>Mira más trabajos y resultados reales en nuestras redes:</p>
@@ -91,6 +62,57 @@
 
   <script src="js/datos.js"></script>
   <script src="js/inicio.js"></script>
+  <script>
+    (() => {
+      const contenedor = document.getElementById("casos-recientes");
+      if (!contenedor) return;
+
+      const esc = (v = "") =>
+        String(v)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+
+      const renderCasos = (casos) => {
+        if (!Array.isArray(casos) || !casos.length) {
+          contenedor.innerHTML = `<p>No hay casos recientes publicados todavía.</p>`;
+          return;
+        }
+
+        contenedor.innerHTML = casos.map((c) => {
+          const img = c.imagen
+            ? `<img src="${esc(c.imagen)}" alt="${esc(c.titulo || "Caso reciente")}" onerror="this.style.display='none'">`
+            : "";
+          const tag = c.categoria ? `<span class="caso-tag">${esc(c.categoria)}</span>` : "";
+          const texto = c.resumen || c.resultado || "";
+          const cta = c.ctaTexto || "Cotizar servicio →";
+          const href = c.ctaHref || "cita.html";
+
+          return `
+            <article class="caso-card">
+              ${img}
+              ${tag}
+              <h3>${esc(c.titulo || "")}</h3>
+              <p>${esc(texto)}</p>
+              <a class="caso-link" href="${esc(href)}">${esc(cta)}</a>
+            </article>
+          `;
+        }).join("");
+      };
+
+      fetch(`data/casos.json?v=${Date.now()}`, { cache: "no-store" })
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then(renderCasos)
+        .catch(() => {
+          contenedor.innerHTML = `<p>No se pudieron cargar los casos recientes.</p>`;
+        });
+    })();
+  </script>
   <script src="js/efectos.js"></script>
 </body>
 </html>
