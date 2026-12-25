@@ -157,7 +157,7 @@ const SERVICIOS_RESPALDO = [
 
 async function cargarServicios() {
   try {
-    const res = await fetch("data/servicios.json");
+    const res = await fetch(`data/servicios.json?v=${Date.now()}`, { cache: "no-store" });
     if (res.ok) {
       const json = await res.json();
       if (Array.isArray(json) && json.length > 0) {
@@ -186,7 +186,7 @@ async function cargarContacto() {
   };
 
   try {
-    const res = await fetch("data/mensajeria.json");
+    const res = await fetch(`data/mensajeria.json?v=${Date.now()}`, { cache: "no-store" });
     if (res.ok) {
       const json = await res.json();
       data = { ...data, ...json };
